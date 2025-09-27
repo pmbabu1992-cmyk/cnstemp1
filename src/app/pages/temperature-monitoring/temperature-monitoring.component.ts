@@ -55,8 +55,8 @@ export class TemperatureMonitoringComponent {
     { field: 'id', headerName: 'ID', sortable: true, checkboxSelection: true },
     { field: 'name', headerName: 'Name', sortable: true },
     { field: 'place', headerName: 'Location', sortable: true },
-    { field: 'status', headerName: 'Status', sortable: true},
-    { field: 'tempC', headerName: 'Temp (°C)', sortable: true},
+    { field: 'status', headerName: 'Status', sortable: true,  cellClass: (params) => this.statusPillClass(params.value)},
+    { field: 'tempC', headerName: 'Temp (°C)', sortable: true,     cellClass: (params) => this.tempColor(params.value)},
     { field: 'targetC', headerName: 'Target (°C)', sortable: true},
     { field: 'minC', headerName: 'Min (°C)', sortable: true },
     { field: 'maxC', headerName: 'Max (°C)', sortable: true },
@@ -135,7 +135,8 @@ onSortChanged() {
   }
 
   tabBtnClass(active: boolean) {
-    return active ? 'btn btn-primary active' : 'btn btn-outline-primary';
+    return active ? 'border-b-2 border-blue-500 text-blue-500' : 'text-gray-500';
+    // return active ? 'btn btn-primary active' : 'btn btn-outline-primary';
   }
 
   // --- AG Grid helpers
@@ -143,21 +144,45 @@ onSortChanged() {
     this.gridApi = params.api;
       // this.onSortChanged(); // apply default sort
   }
-
+  tempColor(temp: number) {
+    if (temp < 0) return 'text-amber-600 dark:text-amber-400';
+    if (temp > 28) return 'text-rose-600 dark:text-rose-400';
+    return 'text-emerald-600 dark:text-emerald-400';
+  }
   private updateSelectedIds() {
     if (!this.gridApi) return;
     const selectedNodes = this.gridApi.getSelectedNodes();
     this.selectedIds = new Set(selectedNodes.map(n => n.data!.id));
   }
-
-  // --- Status / temp styling
-  statusPillClass(status: Status) {
+  // Status Pill Styling
+  statusPilldummy(status: Status) {
     switch (status) {
-      case 'Normal': return 'pill-normal';
-      case 'Warning': return 'pill-warning';
-      case 'Critical': return 'pill-critical';
+      case 'Normal':
+        return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300';
+      case 'Warning':
+        return 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300';
+      default:
+        return 'bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300';
     }
   }
+  statusPillClass(status: Status) {
+  switch (status) {
+    case 'Normal':
+      return 'text-emerald-700 dark:text-emerald-300';
+    case 'Warning':
+      return 'text-amber-700 dark:text-amber-300';
+    default:
+      return 'text-rose-700 dark:text-rose-300';
+  }
+}
+  // --- Status / temp styling
+  // statusPillClass(status: Status) {
+  //   switch (status) {
+  //     case 'Normal': return 'pill-normal';
+  //     case 'Warning': return 'pill-warning';
+  //     case 'Critical': return 'pill-critical';
+  //   }
+  // }
 
   tempTextClass(status: Status) {
     switch (status) {
