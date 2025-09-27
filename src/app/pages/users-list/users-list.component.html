@@ -1,0 +1,195 @@
+<div class="space-y-6">
+  <!-- Breadcrumb -->
+  <app-page-breadcrumb pageTitle="Users List"></app-page-breadcrumb>
+
+  <div class="mx-auto max-w-7xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+
+    <!-- <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-6"> -->
+        <!-- Total Users -->
+        <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="text-3xl font-semibold">{{ totalUsers }}</div>
+            <div class="mt-1 text-slate-500 dark:text-slate-400">Total Users</div>
+            <div class="flex gap-2 mt-2 text-xs">
+        <ng-container *ngFor="let role of roleStats | keyvalue">
+            <span class="px-2 py-1 rounded-full bg-gray-200 dark:bg-gray-700">
+            {{ role.key }} - Total: {{ role.value.total }}, 
+            Active: {{ role.value.active }}, 
+            Inactive: {{ role.value.inactive }}
+            </span>
+        </ng-container>
+        </div>
+
+        </div>
+
+        <!-- Active Users -->
+        <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="text-3xl font-semibold text-emerald-600 dark:text-emerald-400">{{ activeUsers }}</div>
+            <div class="mt-1 text-slate-500 dark:text-slate-400">Active Users</div>
+        <div class="mt-2 text-xs text-slate-400 dark:text-slate-500">
+        <ng-container *ngFor="let role of roleStats | keyvalue">
+            {{ role.key }}: 
+            Total: {{ role.value.total }}, 
+            Active: {{ role.value.active }}, 
+            Inactive: {{ role.value.inactive }} <br>
+        </ng-container>
+        </div>
+
+        </div>
+
+        <!-- Inactive Users -->
+        <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+            <div class="text-3xl font-semibold text-rose-600 dark:text-rose-400">{{ inactiveUsers }}</div>
+            <div class="mt-1 text-slate-500 dark:text-slate-400">Inactive Users</div>
+            <div class="mt-2 text-xs text-slate-400 dark:text-slate-500">
+            <ng-container *ngFor="let role of roleStats | keyvalue">
+                {{ role.key }}: 
+                Total: {{ role.value.total }}, 
+                Active: {{ role.value.active }}, 
+                Inactive: {{ role.value.inactive }} <br>
+            </ng-container>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Title + View Toggle -->
+    <div class="pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-slate-500 dark:text-slate-400">
+        Showing {{ filtered.length }} of {{ total }} users
+      </p>
+
+      <div class="flex items-center gap-2">
+        <button (click)="setView('cards')" [class]="tabBtnClass(view==='cards')">▦ Cards</button>
+        <button (click)="setView('table')" [class]="tabBtnClass(view==='table')">☰ Table</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="mt-6 rounded-2xl border p-4
+                border-slate-200 bg-white
+                dark:border-slate-700 dark:bg-slate-800">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+        
+        <!-- Search -->
+        <div class="md:col-span-6">
+          <input [(ngModel)]="q" type="text" placeholder="Search users by name, email…"
+                 class="w-full rounded-xl border px-3 py-2 text-sm outline-none
+                        border-slate-200 bg-white text-slate-800 focus:border-slate-300
+                        dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-600"
+                 (input)="onFilterChanged()">
+        </div>
+
+        <!-- Role Filter -->
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fRole" (change)="onFilterChanged()"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Roles</option>
+            <option>Admin</option>
+            <option>Manager</option>
+            <option>User</option>
+            <option>Editor</option>
+            <option>Viewer</option>
+          </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fStatus" (change)="onFilterChanged()"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Statuses</option>
+            <option>Active</option>
+            <option>Pending</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARDS VIEW -->
+    <section *ngIf="view==='cards'" class="mt-6">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 md:gap-6">
+    <article *ngFor="let u of filtered"
+             class="flex flex-col justify-between rounded-2xl border p-5 md:p-6
+                    border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+
+      <!-- User Info -->
+      <div class="space-y-1">
+        <h3 class="text-xl font-semibold leading-tight text-black-800 dark:text-white/90">
+          {{ u.name }}
+        </h3>
+        <div class="text-sm text-slate-500 dark:text-slate-400">{{ u.email }}</div>
+        <div class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          Last login: {{ u.lastLogin | date:'short' }}
+        </div>
+        <div class="mt-2 text-xs font-semibold text-slate-800 dark:text-white/90">
+          Role: {{ u.role }}
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-4 flex gap-3">
+        <button (click)="viewUser(u)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </button>
+
+        <button (click)="editUser(u)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.232 5.232l3.536 3.536M4 16v4h4l11-11-4-4L4 16z"/>
+          </svg>
+        </button>
+
+        <button (click)="deleteUser(u)" class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 6h18M8 6v14a2 2 0 002 2h4a2 2 0 002-2V6M10 11v6M14 11v6M5 6l1-3h12l1 3"/>
+          </svg>
+        </button>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+
+    <!-- AG GRID TABLE VIEW -->
+    <section *ngIf="view==='table'" class="mt-6">
+      <ag-grid-angular
+        class="ag-theme-alpine w-full"
+        style="height: 600px;"
+        [rowData]="filtered"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+        [rowSelection]="'multiple'"
+        [animateRows]="true"
+        [pagination]="true"
+        [paginationPageSize]="10"
+        (gridReady)="onGridReady($event)">
+      </ag-grid-angular>
+    </section>
+
+  </div>
+
+  <!-- VIEW USER MODAL (Replaced with UserPreviewComponent) -->
+<app-user-preview
+  *ngIf="modalUser"
+  [user]="modalUser"
+  [open]="showModalSignal"
+  [showSubmit]="showSubmit"
+  (close)="closeModal()"
+  (edit)="editUser(modalUser)">
+</app-user-preview>
+
+
+</div>

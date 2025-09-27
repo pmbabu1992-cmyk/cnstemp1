@@ -1,0 +1,13 @@
+<app-page-breadcrumb pageTitle="My Profile" />
+
+<!-- 12-col grid, three siblings (no wrapper around the right side) -->
+<div class="grid gap-6 lg:grid-cols-12">
+  <!-- Left: spans two rows, fills height -->
+  <app-basicinfocard class="block h-full lg:col-span-4 lg:row-span-2"></app-basicinfocard>
+
+  <!-- Right row 1 -->
+  <app-accountinformationcard class="lg:col-span-8"></app-accountinformationcard>
+
+  <!-- Right row 2 -->
+  <app-accsspermissionscard class="lg:col-span-8"></app-accsspermissionscard>
+</div>

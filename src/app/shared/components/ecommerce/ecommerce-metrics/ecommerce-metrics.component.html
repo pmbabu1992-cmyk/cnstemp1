@@ -1,0 +1,284 @@
+<!-- <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6"> -->
+<!-- <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"> -->
+
+<!-- Tabs start -->
+<!-- Wrapper -->
+<div class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+  <div class="mx-auto max-w-7xl">
+      <app-page-breadcrumb pageTitle="Dashboard" />
+    <!-- Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto rounded-2xl p-1
+                bg-slate-100 border border-slate-200
+                dark:bg-slate-800/60 dark:border-slate-700">
+      <button
+        (click)="tab='overview'"
+        [ngClass]="tabBtnClass('overview')"
+        class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+        Dashboard Overview
+      </button>
+
+      <button
+        (click)="tab='devices'"
+        [ngClass]="tabBtnClass('devices')"
+        class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 7h18M3 12h18M3 17h18"></path>
+        </svg>
+        Device Management
+      </button>
+
+      <button
+        (click)="tab='charts'"
+        [ngClass]="tabBtnClass('charts')"
+        class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 19V5m6 14V10m6 9V7m6 12V3"></path>
+        </svg>
+        Performance Charts
+      </button>
+
+      <button
+        (click)="tab='gauge'"
+        [ngClass]="tabBtnClass('gauge')"
+        class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 0v6l4 4"></path>
+        </svg>
+        Gauge Comparison
+      </button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section *ngIf="tab==='overview'" class="mt-6">
+      <!-- Title + Filter -->
+<div class="mx-auto max-w-7xl">
+  <div class="flex items-center gap-2 overflow-x-auto rounded-2xl p-1
+              bg-slate-100 border border-slate-200
+              dark:bg-slate-800/60 dark:border-slate-700">
+    <div class="ml-auto w-full sm:w-auto">
+      <label class="sr-only">Device filter</label>
+      <select
+        class="w-full rounded-xl border px-3 py-2 text-sm shadow-sm outline-none
+               border-slate-200 bg-white text-slate-800 focus:border-slate-300
+               dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-600">
+        <option>All Devices</option>
+        <option>Region: West</option>
+        <option>Region: East</option>
+        <option>Critical Only</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Metrics -->
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        <div class="rounded-2xl border p-5 md:p-6
+                    border-slate-200 bg-white
+                    dark:border-slate-700 dark:bg-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-500 dark:text-slate-400">Total Sensors</span>
+            <svg class="h-4 w-4 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 3v18m9-9H3"></path>
+            </svg>
+          </div>
+          <div class="mt-2 text-2xl font-bold text-sky-600 dark:text-sky-400">24</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">+2 from last month</div>
+        </div>
+
+        <div class="rounded-2xl border p-5 md:p-6
+                    border-slate-200 bg-white
+                    dark:border-slate-700 dark:bg-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-500 dark:text-slate-400">Active Devices</span>
+            <svg class="h-4 w-4 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"></path>
+            </svg>
+          </div>
+          <div class="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">22</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">91.7% uptime</div>
+        </div>
+
+        <div class="rounded-2xl border p-5 md:p-6
+                    border-slate-200 bg-white
+                    dark:border-slate-700 dark:bg-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-500 dark:text-slate-400">Critical Alerts</span>
+            <svg class="h-4 w-4 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+            </svg>
+          </div>
+          <div class="mt-2 text-2xl font-bold text-rose-600 dark:text-rose-400">3</div>
+          <div class="mt-1 text-xs text-rose-600 dark:text-rose-400">Requires attention</div>
+        </div>
+
+        <div class="rounded-2xl border p-5 md:p-6
+                    border-slate-200 bg-white
+                    dark:border-slate-700 dark:bg-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-500 dark:text-slate-400">Avg Temp</span>
+            <svg class="h-4 w-4 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 14.76V5a2 2 0 10-4 0v9.76a4 4 0 104 0z"></path>
+            </svg>
+          </div>
+          <div class="mt-2 text-2xl font-bold">21.2°C</div>
+          <div class="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Within normal range</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section *ngIf="tab==='devices'" class="mt-6">
+      <div class="rounded-2xl border p-6
+                  border-slate-200 bg-white
+                  dark:border-slate-700 dark:bg-slate-800">
+        <h2 class="text-lg font-semibold">Device Management</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Add, remove, or update device configurations.</p>
+
+        <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div class="rounded-xl border p-4 border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Registered</div>
+            <div class="mt-1 text-xl font-bold">58</div>
+          </div>
+          <div class="rounded-xl border p-4 border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Online</div>
+            <div class="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">53</div>
+          </div>
+          <div class="rounded-xl border p-4 border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Offline</div>
+            <div class="mt-1 text-xl font-bold text-amber-600 dark:text-amber-400">4</div>
+          </div>
+          <div class="rounded-xl border p-4 border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Needs Update</div>
+            <div class="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400">1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <app-device-management></app-device-management>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section *ngIf="tab==='charts'" class="mt-6">
+      <div class="rounded-2xl border p-6
+                  border-slate-200 bg-white
+                  dark:border-slate-700 dark:bg-slate-800">
+        <h2 class="text-lg font-semibold">Performance Charts</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Throughput, latency, and error trends.</p>
+        <div class="mt-4 h-48 grid place-items-center rounded-xl border border-dashed
+                    border-slate-300 bg-slate-50/50 text-slate-400
+                    dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-500">
+          Chart placeholder
+        </div>
+      </div>
+    </section>
+
+    <!-- GAUGE -->
+    <section *ngIf="tab==='gauge'" class="mt-6">
+      <div class="rounded-2xl border p-6
+                  border-slate-200 bg-white
+                  dark:border-slate-700 dark:bg-slate-800">
+        <h2 class="text-lg font-semibold">Gauge Comparison</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Compare sensor ranges and thresholds.</p>
+        <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div class="rounded-xl border p-4 text-center border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Temperature</div>
+            <div class="mt-1 text-xl font-bold">21.2°C</div>
+          </div>
+          <div class="rounded-xl border p-4 text-center border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Humidity</div>
+            <div class="mt-1 text-xl font-bold">45%</div>
+          </div>
+          <div class="rounded-xl border p-4 text-center border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Pressure</div>
+            <div class="mt-1 text-xl font-bold">101.4 kPa</div>
+          </div>
+          <div class="rounded-xl border p-4 text-center border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Vibration</div>
+            <div class="mt-1 text-xl font-bold">Low</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
+<!-- Tabs end -->
+
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+  <!-- Metric Item Start -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
+    <div class="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-xl dark:bg-gray-800" [innerHTML]="icons.groupIcon | safeHtml">
+    </div>
+    <div class="flex items-end justify-between mt-5">
+      <div>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Customers</span>
+        <h4 class="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">3,782</h4>
+      </div>
+      <app-badge color="success">
+        <span [innerHTML]="icons.arrowUpIcon | safeHtml"></span>
+        11.01%
+      </app-badge>
+    </div>
+  </div>
+  <!-- Metric Item End -->
+
+  <!-- Metric Item Start -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
+    <div class="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-xl dark:bg-gray-800" [innerHTML]="icons.boxIconLine| safeHtml">
+    </div>
+    <div class="flex items-end justify-between mt-5">
+      <div>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Orders</span>
+        <h4 class="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">5,359</h4>
+      </div>
+      <app-badge color="error">
+        <span [innerHTML]="icons.arrowDownIcon | safeHtml"></span>
+        9.05%
+      </app-badge>
+    </div>
+  </div>
+  <!-- Metric Item End -->
+
+    <!-- Metric Item Start -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
+    <div class="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-xl dark:bg-gray-800" [innerHTML]="icons.groupIcon | safeHtml">
+    </div>
+    <div class="flex items-end justify-between mt-5">
+      <div>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Customers</span>
+        <h4 class="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">3,782</h4>
+      </div>
+      <app-badge color="success">
+        <span [innerHTML]="icons.arrowUpIcon | safeHtml"></span>
+        11.01%
+      </app-badge>
+    </div>
+  </div>
+  <!-- Metric Item End -->
+
+  <!-- Metric Item Start -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
+    <div class="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-xl dark:bg-gray-800" [innerHTML]="icons.boxIconLine| safeHtml">
+    </div>
+    <div class="flex items-end justify-between mt-5">
+      <div>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Orders</span>
+        <h4 class="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">5,359</h4>
+      </div>
+      <app-badge color="error">
+        <span [innerHTML]="icons.arrowDownIcon | safeHtml"></span>
+        9.05%
+      </app-badge>
+    </div>
+  </div>
+  <!-- Metric Item End -->
+</div>

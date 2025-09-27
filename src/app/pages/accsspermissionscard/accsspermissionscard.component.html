@@ -1,0 +1,51 @@
+<div class="relative rounded-2xl bg-white p-6">
+
+  <div class="mb-6 flex items-start justify-between">
+    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white">
+      Access Permissions
+    </h3>
+
+    <button
+      type="button"
+      (click)="onEditClick()"
+      class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm
+             border-gray-200 bg-white text-gray-700 hover:bg-gray-50
+             dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-300 dark:hover:bg-gray-900/60">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 20h9"></path><path d="M16.5 3.5l4 4L7 21l-4 1 1-4 12.5-14.5z"></path>
+      </svg>
+      Edit
+    </button>
+  </div>
+
+  <!-- Two narrow columns like the screenshot -->
+  <div class="grid gap-x-12 gap-y-3 sm:grid-cols-2">
+    <div class="space-y-3">
+      <div class="flex items-center justify-between"
+           *ngFor="let p of leftCol; trackBy: trackByName">
+        <span class="text-gray-800 dark:text-gray-200">{{ p.name }}</span>
+        <span class="text-sm"
+              [class.text-emerald-600]="p.enabled"
+              [class.dark:text-emerald-400]="p.enabled"
+              [class.text-rose-600]="!p.enabled"
+              [class.dark:text-rose-400]="!p.enabled">
+          {{ p.enabled ? '✓ Enabled' : '✕ Disabled' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      <div class="flex items-center justify-between"
+           *ngFor="let p of rightCol; trackBy: trackByName">
+        <span class="text-gray-800 dark:text-gray-200">{{ p.name }}</span>
+        <span class="text-sm"
+              [class.text-emerald-600]="p.enabled"
+              [class.dark:text-emerald-400]="p.enabled"
+              [class.text-rose-600]="!p.enabled"
+              [class.dark:text-rose-400]="!p.enabled">
+          {{ p.enabled ? '✓ Enabled' : '✕ Disabled' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

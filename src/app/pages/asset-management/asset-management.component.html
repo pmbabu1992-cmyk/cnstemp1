@@ -1,0 +1,241 @@
+<div class="space-y-6">
+  <app-page-breadcrumb pageTitle="Asset Management" />
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Summary KPI cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div class="text-3xl font-semibold">{{ total }}</div>
+        <div class="mt-1 text-slate-500 dark:text-slate-400">Total Assets</div>
+      </div>
+      <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div class="text-3xl font-semibold text-emerald-600 dark:text-emerald-400">{{ operationalCount }}</div>
+        <div class="mt-1 text-slate-500 dark:text-slate-400">Operational</div>
+      </div>
+      <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div class="text-3xl font-semibold text-amber-500 dark:text-amber-400">{{ warningCount }}</div>
+        <div class="mt-1 text-slate-500 dark:text-slate-400">Warning</div>
+      </div>
+      <div class="rounded-2xl border p-5 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div class="text-3xl font-semibold text-rose-600 dark:text-rose-400">{{ criticalCount }}</div>
+        <div class="mt-1 text-slate-500 dark:text-slate-400">Critical</div>
+      </div>
+    </div>
+
+    <!-- Header row: count left, view toggle right -->
+    <div class="pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-slate-500 dark:text-slate-400">
+        Showing {{ filtered.length }} of {{ total }} assets
+      </p>
+      <div class="flex items-center gap-2">
+        <button (click)="setView('cards')" [class]="tabBtnClass(view==='cards')">▦ Cards</button>
+        <button (click)="setView('table')" [class]="tabBtnClass(view==='table')">☰ Table</button>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="mt-4 rounded-2xl border p-4 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div class="md:col-span-8">
+          <input [(ngModel)]="q" type="text" placeholder="Search name, ID, type, location…"
+                 class="w-full rounded-xl border px-3 py-2 text-sm outline-none
+                        border-slate-200 bg-white text-slate-800 focus:border-slate-300
+                        dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-600">
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fStatus"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Status</option>
+            <option>Operational</option>
+            <option>Warning</option>
+            <option>Critical</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fType"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Types</option>
+            <option>Facility</option>
+            <option>Storage</option>
+            <option>Production</option>
+            <option>HVAC</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fTempBand"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Temps</option>
+            <option value="cold">Below 0°C</option>
+            <option value="normal">0–28°C</option>
+            <option value="hot">Above 28°C</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fDeviceBand"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Devices</option>
+            <option>0-2</option>
+            <option>3-5</option>
+            <option>6+</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <select [(ngModel)]="sortBy"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="name">Name</option>
+            <option value="status">Status</option>
+            <option value="type">Type</option>
+            <option value="tempC">Temperature</option>
+            <option value="devices">Devices</option>
+            <option value="nextService">Next Service</option>
+          </select>
+        </div>
+        <div class="md:col-span-2 flex items-center gap-2">
+          <button (click)="setSort(true)"  [class]="btnToggleClass(sortAsc)">Asc</button>
+          <button (click)="setSort(false)" [class]="btnToggleClass(!sortAsc)">Desc</button>
+        </div>
+        <div class="md:col-span-2 flex items-center justify-end">
+          <button (click)="clearFilters()"
+                  class="rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 text-slate-700 bg-white hover:bg-slate-50
+                         dark:border-slate-700 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">
+            ✕ Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS VIEW -->
+    <section *ngIf="view==='cards'" class="mt-6">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div *ngFor="let a of filtered"
+             class="rounded-2xl border p-5 md:p-6 border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+          <!-- header -->
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">
+                🏢
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold leading-tight">{{ a.name }}</h3>
+                <div class="text-slate-500 dark:text-slate-400">{{ a.type }}</div>
+              </div>
+            </div>
+
+            <span class="rounded-full px-3 py-1 text-sm font-medium" [class]="statusPill(a.status)">
+              {{ statusText(a.status) }}
+            </span>
+          </div>
+
+          <!-- location -->
+          <div class="mt-5 flex items-center gap-2 text-slate-600 dark:text-slate-300">
+            <span>📍</span>
+            <span>{{ a.location }}</span>
+          </div>
+
+          <!-- metrics -->
+          <div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <div class="text-slate-500 dark:text-slate-400">Temperature</div>
+              <div class="mt-1 text-2xl font-semibold" [class]="tempColor(a.tempC)">
+                {{ a.tempC }}°C
+              </div>
+            </div>
+            <div>
+              <div class="text-slate-500 dark:text-slate-400">Connected Devices</div>
+              <div class="mt-1 text-2xl font-semibold">{{ a.devices }} devices</div>
+            </div>
+          </div>
+
+          <hr class="my-5 border-slate-200 dark:border-slate-700" />
+
+          <!-- maintenance -->
+          <div>
+            <div class="text-base font-semibold">Maintenance Schedule</div>
+            <div class="mt-3 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <div class="text-slate-500 dark:text-slate-400">Last Service</div>
+                <div class="mt-1 flex items-center gap-2 text-slate-800 dark:text-slate-200">
+                  🗓️ <span>{{ a.lastService | date:'yyyy-MM-dd' }}</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-slate-500 dark:text-slate-400">Next Service</div>
+                <div class="mt-1 flex items-center gap-2 text-slate-800 dark:text-slate-200">
+                  🗓️ <span>{{ a.nextService | date:'yyyy-MM-dd' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- actions -->
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <button class="rounded-xl border px-4 py-2 font-medium
+                           border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+                           dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              View Details
+            </button>
+            <button class="rounded-xl border px-4 py-2 font-medium
+                           border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+                           dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              Configure
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE VIEW (AG Grid) -->
+    <section *ngIf="view==='table'" class="mt-6">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+        <div class="overflow-x-auto">
+          <!-- <ag-grid-angular
+            class="ag-theme-alpine"
+            style="width: 100%; height: 560px;"
+            [rowData]="filtered"
+            [columnDefs]="columnDefs"
+            [rowHeight]="48"
+            [headerHeight]="48"
+          ></ag-grid-angular> -->
+          <!-- <ag-grid-angular
+  class="ag-theme-alpine"
+  [theme]="'ag-theme-alpine'"
+  style="width: 100%; height: 560px;"
+  [rowData]="filtered"
+  [columnDefs]="columnDefs"
+  [rowHeight]="48"
+  [headerHeight]="48"
+  [domLayout]="'autoHeight'"
+>
+</ag-grid-angular> -->
+
+<ag-grid-angular
+  class="ag-theme-alpine"
+  [rowData]="filtered"
+  [columnDefs]="columnDefs"
+  [rowHeight]="48"
+  [headerHeight]="48"
+  style="width: 100%; height: 560px;"
+>
+</ag-grid-angular>
+
+
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

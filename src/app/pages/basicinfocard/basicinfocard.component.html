@@ -1,0 +1,56 @@
+<div class="relative h-full flex flex-col p-6 border border-gray-200 rounded-2xl bg-white
+            dark:border-gray-800 dark:bg-white/[0.03]">
+  <div class="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+<div class="relative rounded-2xl">
+  <!-- Edit -->
+  <button
+    type="button"
+    (click)="onEditClick()"
+    class="absolute right-4 top-4 inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm
+           border-gray-200 bg-white text-gray-700 hover:bg-gray-50
+           dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-300 dark:hover:bg-gray-900/60">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M12 20h9"></path><path d="M16.5 3.5l4 4L7 21l-4 1 1-4 12.5-14.5z"></path>
+    </svg>
+    Edit
+  </button>
+
+  <div class="flex flex-col items-center">
+    <!-- Avatar holder -->
+    <div class="mb-6 flex h-40 w-40 items-center justify-center rounded-full border border-gray-200 dark:border-gray-800 overflow-hidden">
+      <!-- Your avatar/monogram rendering here if you enable it -->
+    </div>
+
+    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2 text-center">
+      {{ model.fullName }}
+    </h3>
+    <p class="text-lg text-gray-500 dark:text-gray-400 mb-6 text-center">
+      {{ model.role }}
+    </p>
+
+    <ul class="w-full space-y-4">
+      <li class="flex items-center gap-3">
+        <svg class="h-5 w-5 text-slate-700 dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4h16v16H4z"></path><path d="M22 6l-10 7L2 6"></path>
+        </svg>
+        <a [href]="'mailto:'+model.email" class="text-[15px] text-gray-700 dark:text-gray-300 hover:underline">{{ model.email }}</a>
+      </li>
+
+      <li class="flex items-center gap-3">
+        <svg class="h-5 w-5 text-slate-700 dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 7h18"></path><path d="M6 7v13"></path><path d="M18 7v13"></path><path d="M3 20h18"></path>
+        </svg>
+        <span class="text-[15px] text-gray-700 dark:text-gray-300">{{ model.company }}</span>
+      </li>
+
+      <li class="flex items-center gap-3">
+        <svg class="h-5 w-5 text-slate-700 dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+        </svg>
+        <span class="text-[15px] text-gray-700 dark:text-gray-300">{{ model.joined }}</span>
+      </li>
+    </ul>
+  </div>
+</div>
+</div>
+</div>

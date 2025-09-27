@@ -1,0 +1,73 @@
+<div *ngIf="open()" class="fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="absolute inset-0 m-4 flex items-center justify-center">
+    <div class="w-full max-w-[900px] rounded-3xl bg-white p-6 shadow-xl dark:bg-gray-900 lg:p-10 flex flex-col max-h-[90vh] overflow-hidden">
+
+      <!-- Header -->
+      <div class="mb-6 flex items-start justify-between">
+        <h3 class="text-2xl font-semibold text-gray-800 dark:text-white/90">Preview</h3>
+        <button (click)="onClose()" class="rounded-lg px-3 py-1.5 text-sm text-gray-500 hover:bg-gray-100 dark:hover:bg-white/[0.06]">
+          Close
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="overflow-y-auto flex-1 pr-2">
+        <!-- Two-column preview -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Left Fields -->
+          <div class="space-y-3">
+            <ng-container *ngFor="let field of leftFields">
+              <div>
+                <div class="text-sm text-gray-500">{{ field.label }}</div>
+                <div class="text-gray-800 dark:text-gray-200">{{ getValue(field.key) }}</div>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Right Fields -->
+          <div class="space-y-3">
+            <ng-container *ngFor="let field of rightFields">
+              <div>
+                <div class="text-sm text-gray-500">{{ field.label }}</div>
+                <div class="text-gray-800 dark:text-gray-200">{{ getValue(field.key) }}</div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Permissions -->
+        <div class="mt-6">
+          <div class="mb-2 text-sm font-medium text-gray-500 dark:text-gray-400">Access Permissions</div>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let p of user?.selectedPermissions" class="rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+              {{ p }}
+            </span>
+            <span *ngIf="!user?.selectedPermissions?.length" class="text-sm text-gray-500 dark:text-gray-400">
+              None selected
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-8 flex items-center justify-end gap-3">
+        <!-- Edit button -->
+        <button (click)="onEdit()" class="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm text-yellow-500 hover:text-yellow-600">
+          Edit
+        </button>
+
+        <!-- Close button -->
+        <button (click)="onClose()" class="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm text-gray-500 hover:text-gray-700">
+          Close
+        </button>
+
+        <!-- Conditionally show Submit -->
+        <button *ngIf="showSubmit" (click)="onSubmit()" class="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm text-brand-500 hover:text-brand-600">
+          Submit
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

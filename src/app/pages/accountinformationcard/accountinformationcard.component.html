@@ -1,0 +1,77 @@
+<div class="p-5 border border-gray-200 rounded-2xl dark:border-gray-800 lg:p-6">
+  <!-- Header -->
+  <div class="mb-8 sm:mb-9 xl:mb-10 flex items-start justify-between">
+    <h4 class="text-lg font-semibold text-gray-800 dark:text-white/90 lg:mb-6">
+      Account Information
+    </h4>
+
+    <button
+      type="button"
+      (click)="onEditClick()"
+      class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm
+             border-gray-200 bg-white text-gray-700 hover:bg-gray-50
+             dark:border-gray-700 dark:bg-gray-900/40 dark:text-gray-300 dark:hover:bg-gray-900/60"
+      aria-label="Edit account information">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5l4 4L7 21l-4 1 1-4 12.5-14.5z"></path>
+      </svg>
+      Edit
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="grid grid-cols-1 sm:grid-cols-2
+              gap-y-8 sm:gap-y-10
+              gap-x-16 lg:gap-x-24 xl:gap-x-32">
+
+    <!-- Left column -->
+    <div class="space-y-8 sm:space-y-10">
+      <div class="space-y-1.5">
+        <div class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Full Name</div>
+        <div class="text-sm font-medium text-gray-800 dark:text-white/90">
+          {{ model.fullName }}
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Phone Number</div>
+        <div class="text-sm font-medium text-gray-800 dark:text-white/90">
+          {{ model.phone }}
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Employee ID</div>
+        <div class="text-sm font-medium text-gray-800 dark:text-white/90">
+          {{ model.employeeId }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="space-y-8 sm:space-y-10">
+      <div class="space-y-1.5">
+        <div class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Email Address</div>
+        <a [href]="'mailto:' + model.email"
+           class="text-[17px] leading-7 text-gray-800 hover:underline dark:text-gray-200 break-words">
+          {{ model.email }}
+        </a>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Department</div>
+        <div class="text-sm font-medium text-gray-800 dark:text-white/90">
+          {{ model.department }}
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Location</div>
+        <div class="text-sm font-medium text-gray-800 dark:text-white/90">
+          {{ model.location }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

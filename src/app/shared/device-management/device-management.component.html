@@ -1,0 +1,326 @@
+<div class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Header with toggle -->
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">Showing {{ filtered.length }} of {{ total }} devices</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+
+        <button (click)="setView('cards')"  [class]="tabBtnClass(view==='cards')"><span class="i">▦</span> Cards</button>
+        <button (click)="setView('table')"  [class]="tabBtnClass(view==='table')"><span class="i">▦</span> Table</button>
+
+
+        <!-- <button (click)="setView('cards')"
+          class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm
+                 border-slate-200 dark:border-slate-700
+                 bg-white dark:bg-slate-800
+                 text-slate-700 dark:text-slate-200
+                 hover:bg-slate-50 dark:hover:bg-slate-700"
+          [class.bg-blue-500]="view==='cards'" [class.text-white]="view==='cards'">
+          <span class="i">▦</span> Cards
+        </button>
+        <button (click)="setView('table')"
+          class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm
+                 border-slate-200 dark:border-slate-700
+                 bg-white dark:bg-slate-800
+                 text-slate-700 dark:text-slate-200
+                 hover:bg-slate-50 dark:hover:bg-slate-700"
+          [class.bg-blue-500]="view==='table'" [class.text-white]="view==='table'">
+          <span class="i">▦</span> Table
+        </button> -->
+      </div>
+    </div>
+
+    <!-- FILTER BAR (shown for both views) -->
+    <div class="mt-6 rounded-2xl border p-4
+                border-slate-200 bg-white
+                dark:border-slate-700 dark:bg-slate-800">
+      <div class="grid grid-cols-1 gap-1 md:grid-cols-12">
+        <div class="md:col-span-10">
+          <input [(ngModel)]="q" type="text" placeholder="Search devices, IDs, locations…"
+                 class="w-full rounded-xl border px-3 py-2 text-sm outline-none
+                        border-slate-200 bg-white text-slate-800 focus:border-slate-300
+                        dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-600">
+        </div>
+        <div class="md:col-span-2 flex items-center justify-end">
+          <button (click)="clearFilters()"
+                  class="rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 text-slate-700 bg-white hover:bg-slate-50
+                         dark:border-slate-700 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">
+            ✕ Clear Filters
+          </button>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fStatus"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Status</option>
+            <option>Online</option><option>Warning</option><option>Offline</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fType"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Types</option>
+            <option>Smoke</option><option>Power</option><option>Pressure</option>
+            <option>Air</option><option>Humidity</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fTempBand"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Temps</option>
+            <option>0-50</option><option>51-70</option><option>71-90</option><option>90+</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fCpuBand"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All CPU</option>
+            <option>0-30</option><option>31-60</option><option>61-90</option><option>90+</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="fAlerts"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="">All Alerts</option>
+            <option value="0">0</option><option value="1+">1+</option><option value="2+">2+</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select [(ngModel)]="sortBy"
+                  class="w-full rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 bg-white text-slate-800
+                         dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+            <option value="name">Name</option>
+            <option value="status">Status</option>
+            <option value="cpu">CPU</option>
+            <option value="memory">Memory</option>
+            <option value="tempC">Temp</option>
+            <option value="uptime">Uptime</option>
+            <option value="alerts">Alerts</option>
+            <option value="lastUpdateMins">Last Update</option>
+          </select>
+        </div>
+        <div class="md:col-span-2 flex items-center gap-2">
+
+          <button
+  (click)="setSort(true)"
+  [attr.aria-pressed]="sortAsc"
+  [ngClass]="btnToggleClass(sortAsc)">
+  Ascending
+</button>
+
+<button
+  (click)="setSort(false)"
+  [attr.aria-pressed]="!sortAsc"
+  [ngClass]="btnToggleClass(!sortAsc)">
+  Descending
+</button>
+
+
+          <!-- <button class="rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 text-slate-700 bg-white hover:bg-slate-50
+                         dark:border-slate-700 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700"
+                  [class.bg-blue-500]="sortAsc" [class.text-white]="sortAsc"
+                  (click)="sortAsc=true">Ascending</button>
+          <button class="rounded-xl border px-3 py-2 text-sm
+                         border-slate-200 text-slate-700 bg-white hover:bg-slate-50
+                         dark:border-slate-700 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700"
+                  [class.bg-blue-500]="!sortAsc" [class.text-white]="!sortAsc"
+                  (click)="sortAsc=false">Descending</button> -->
+                  
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: CARDS -->
+    <section *ngIf="view==='cards'" class="mt-6">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
+        <div *ngFor="let d of filtered"
+             class="rounded-2xl border p-5 md:p-6
+                    border-slate-200 bg-white
+                    dark:border-slate-700 dark:bg-slate-800">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-lg font-semibold leading-tight">{{ d.name }}</h3>
+              <div class="text-xs text-slate-500 dark:text-slate-400">{{ d.id }}</div>
+              <div class="mt-2 text-sm text-slate-500 dark:text-slate-400">• {{ d.location }}</div>
+            </div>
+            <div class="text-sm font-medium" [ngClass]="statusClass(d.status)"></div>
+          </div>
+
+          <!-- Meters -->
+          <div class="mt-4 space-y-3">
+            <div class="flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-2">⚙️ CPU</span><span>{{ d.cpu }}%</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+              <div class="h-full rounded-full bg-sky-500" [ngStyle]="barStyle(d.cpu)"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-2">💾 Memory</span><span>{{ d.memory }}%</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+              <div class="h-full rounded-full bg-sky-500" [ngStyle]="barStyle(d.memory)"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+              <span class="inline-flex items-center gap-2">🌡️ Temperature</span><span>{{ d.tempC }}°C</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+              <div class="h-2 rounded bg-sky-500" [style.width.%]="Math.min(d.tempC,100)"></div>
+            </div>
+          </div>
+
+          <div class="mt-4 text-sm text-slate-600 dark:text-slate-300">
+            <span class="font-medium">Uptime</span>
+            <span class="ml-1">{{ d.uptime | number:'1.0-2' }}%</span>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between border-t pt-4
+                      border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+              Updated: <span>{{ d.lastUpdateMins }} mins</span> ago
+            </div>
+            <div [class.bg-rose-100]="d.alerts>0"
+                 class="rounded-full px-2 py-1 text-xs font-medium"
+                 [ngClass]="d.alerts>0
+                   ? 'text-rose-700 dark:text-rose-300 dark:bg-rose-500/10'
+                   : 'text-slate-500 bg-slate-100 dark:text-slate-400 dark:bg-slate-700/60'">
+              {{ d.alerts>0 ? d.alerts + ' Alerts' : 'No Alerts' }}
+            </div>
+          </div>
+
+          <button
+            class="mt-4 w-full rounded-xl border px-4 py-2 font-medium
+                   border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+                   dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+            View Details
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: TABLE -->
+    <section *ngIf="view==='table'" class="mt-6">
+      <div class="overflow-hidden rounded-2xl border
+                  border-slate-200 bg-white
+                  dark:border-slate-700 dark:bg-slate-800">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+              <tr>
+                <th class="w-10 px-4 py-3">
+                  <input type="checkbox"
+                         [checked]="allSelected"
+                         (change)="toggleAll($event.target.checked, filtered)">
+                </th>
+                <th class="px-4 py-3">Device</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3">Location</th>
+                <th class="px-4 py-3">CPU</th>
+                <th class="px-4 py-3">Memory</th>
+                <th class="px-4 py-3">Temp</th>
+                <th class="px-4 py-3">Uptime</th>
+                <th class="px-4 py-3">Alerts</th>
+                <th class="px-4 py-3">Last Update</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm dark:divide-slate-700">
+              <tr *ngFor="let d of filtered" class="hover:bg-slate-50/50 dark:hover:bg-slate-800/60">
+                <td class="px-4 py-3">
+                  <input type="checkbox"
+                         [checked]="selectedIds.has(d.id)"
+                         (change)="toggleOne(d.id, $event.target.checked)">
+                </td>
+                <td class="px-4 py-3">
+                  <div class="font-medium">{{ d.name }}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">{{ d.id }}</div>
+                </td>
+                <td class="px-4 py-3">
+                  <span class="font-medium" [ngClass]="statusClass(d.status)">{{ d.status }}</span>
+                </td>
+                <td class="px-4 py-3">{{ d.location }}</td>
+                <td class="px-4 py-3">{{ d.cpu }}%</td>
+                <td class="px-4 py-3">{{ d.memory }}%</td>
+                <td class="px-4 py-3">{{ d.tempC }}°C</td>
+                <td class="px-4 py-3">{{ d.uptime | number:'1.0-1' }}%</td>
+                <td class="px-4 py-3">
+                  <span class="rounded-full px-2 py-0.5 text-xs"
+                        [class.bg-rose-100]="d.alerts>0" [class.text-rose-700]="d.alerts>0"
+                        [class.bg-slate-100]="d.alerts===0" [class.text-slate-600]="d.alerts===0"
+                        [class.dark:bg-rose-500/10]="d.alerts>0"
+                        [class.dark:text-rose-300]="d.alerts>0"
+                        [class.dark:bg-slate-700/60]="d.alerts===0"
+                        [class.dark:text-slate-400]="d.alerts===0">
+                    {{ d.alerts || '--' }}
+                  </span>
+                </td>
+                <td class="px-4 py-3">{{ d.lastUpdateMins }} mins ago</td>
+                <td class="relative px-4 py-3 text-right">
+                  <button data-row-menu-btn (click)="toggleRowMenu(d.id)"
+                          class="rounded-full p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700">⋯</button>
+
+                  <!-- Row menu -->
+                  <div *ngIf="openRowMenuId===d.id"
+                       data-row-menu
+                       class="absolute right-2 z-10 mt-2 w-40 rounded-xl border p-1 shadow-lg
+                              border-slate-200 bg-white
+                              dark:border-slate-700 dark:bg-slate-800">
+                    <button class="w-full rounded-lg px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-700"
+                            (click)="performAction('view', d)">View</button>
+                    <button class="w-full rounded-lg px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-700"
+                            (click)="performAction('edit', d)">Edit</button>
+                    <button class="w-full rounded-lg px-3 py-2 text-left text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-500/10"
+                            (click)="performAction('decommission', d)">Decommission</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bulk selection footer -->
+        <div *ngIf="selectedIds.size"
+             class="flex items-center justify-between border-t px-4 py-3 text-sm
+                    border-slate-200 bg-slate-50
+                    dark:border-slate-700 dark:bg-slate-800">
+          <div>{{ selectedIds.size }} selected</div>
+          <div class="flex items-center gap-2">
+            <button class="rounded-lg border px-3 py-1.5
+                           border-slate-200 bg-white hover:bg-slate-50
+                           dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              Export
+            </button>
+            <button class="rounded-lg border px-3 py-1.5
+                           border-slate-200 bg-white hover:bg-slate-50
+                           dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+              Update Firmware
+            </button>
+            <button class="rounded-lg border px-3 py-1.5
+                           border-rose-200 bg-rose-50 text-rose-700
+                           dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
+              Deactivate
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
